@@ -1,6 +1,3 @@
-# Speech-Analysis-Multirate-Processing-and-Image-Compression
-Applying DSP to 1-D and 2-D signals in MATLAB
-
 # Speech Analysis, Multirate Processing, and Image Compression in MATLAB
 
 A modular Digital Signal Processing (DSP) suite implementing 1-D speech feature extraction, narrow-band interference filtering, multirate sample-rate conversion, and 2-D block-DCT image compression using MATLAB's Signal Processing and Image Processing Toolboxes.
