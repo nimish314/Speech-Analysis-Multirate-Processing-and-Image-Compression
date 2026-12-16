@@ -24,6 +24,10 @@ Each module follows a self-contained Input -> Processing -> Measurement pipeline
 | `multirate_processing.m` | Performs downsampling, decimation, interpolation, and 3/2 rational resampling, plotting Welch power spectral densities for comparison. | `downsample`, `decimate`, `interp`, `resample`, `pwelch`, `snr` |
 | `image_compression.m` | Applies forward and inverse 8x8 block DCT across four compression levels and plots rate-distortion curves. | `im2double`, `dctmtx`, `blockproc`, `psnr`, `ssim` |
 
+![Block diagram of the three modules](images/block_diagram.png)
+
+*Block diagram: input, processing and output of each module.*
+
 ## 3. Prerequisites and Quick Start
 
 ### System Requirements
@@ -89,7 +93,15 @@ Because signal energy concentrates in the low-frequency upper-left coefficients,
 | Corrupted Signal SNR (+3 kHz tone) | 0.1 dB | High-amplitude narrow-band interference severely degrades SNR. |
 | Filtered Signal SNR (2.8-3.2 kHz stopband) | 26.8 dB | +26.7 dB SNR improvement; residual speech harmonics near 3.1 kHz cap the upper bound. |
 
+![Speech waveform, energy, zero-crossing rate and filtering](images/speech_analysis.png)
+
+*Figure 1: Speech waveform, short-time energy, zero-crossing rate and band-stop filtering.*
+
 Joint Energy-ZCR Interpretation: Short-time energy peaks between 0.10 s and 0.22 s during the primary voiced vowel and drops during the 0.25-0.30 s inter-syllable closure. Because strong pitch harmonics extend up to ~3 kHz during this voiced burst, ZCR also reaches ~0.30, confirming that robust voiced/unvoiced segmentation requires evaluating energy and ZCR jointly.
+
+![Spectrogram of speech](images/spectrogram.png)
+
+*Figure 2: Spectrogram. Evenly spaced bands are pitch harmonics.*
 
 ### 5.2 Multirate Spectral Analysis
 
@@ -101,6 +113,10 @@ Joint Energy-ZCR Interpretation: Short-time energy peaks between 0.10 s and 0.22
 | Interpolated Back (L = 2) | 7418 Hz | 3709 Hz | Yields 9.3 dB reconstruction SNR; content above 1854.5 Hz is unrecoverable post-decimation, with a minor filter image (~ -63 dB) near 2.2 kHz. |
 | Rational Resampled (3/2) | 11127 Hz | 5563.5 Hz | Preserves the 0-3.7 kHz speech band intact with a flat noise floor (~ -90 dB) above 3.7 kHz. |
 
+![Power spectra of five signals](images/multirate_spectra.png)
+
+*Figure 3: Power spectra of the original, downsampled, decimated, interpolated and resampled signals.*
+
 ### 5.3 Image Compression Rate-Distortion Performance
 
 | Cutoff (m) | Coefficients Kept (K / 64) | Compression Ratio (CR) | PSNR (dB) | SSIM | Visual Assessment |
@@ -109,6 +125,10 @@ Joint Energy-ZCR Interpretation: Short-time energy peaks between 0.10 s and 0.22
 | 4 | 10 | 6.4 : 1 | 25.4 dB | 0.83 | Optimal rate-distortion knee; preserves sharp structural edges. |
 | 3 | 6 | 10.7 : 1 | 23.8 dB | 0.77 | Noticeable high-frequency smoothing along high-contrast boundaries. |
 | 2 | 3 | 21.3 : 1 | 21.9 dB | 0.69 | Prominent 8x8 block-boundary discontinuities typical of low-bitrate JPEG. |
+
+![Original and compressed images with PSNR plot](images/image_compression.png)
+
+*Figure 4: Original image, four compressed images and PSNR vs compression ratio.*
 
 ## 6. Validation and Verification Checks
 
